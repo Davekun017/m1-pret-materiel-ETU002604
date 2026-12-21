@@ -4,11 +4,11 @@
 | :----------------------- | :------------------------------------------------------------------------------------------------------------------- |
 | **Numéro ETU**           | ETU002604                                                                                                            |
 | **Nom et prénom**        | Rasolonjatovo Andriamiafara David                                                                                    |
-| **Date**                 |                                                                                                                      |
+| **Date**                 | 21/12/2026                                                                                                           |
 | **Durée réelle**         |                                                                                                                      |
 | **Dépôt public**         | [github.com/Davekun017/m1-pret-materiel-ETU002604.git](https://github.com/Davekun017/m1-pret-materiel-ETU002604.git) |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md`                                                                             |
-| **Dernier commit**       |                                                                                                                      |
+| **Dernier commit**       | **Séance 1 : structure initiale**                                                                                    |
 
 ---
 
@@ -16,13 +16,13 @@
 
 Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (je pourrais l'enseigner).
 
-| Compétence                        | 1   | 2   | 3   | 4   |
-| :-------------------------------- | :-- | :-- | :-- | :-- |
-| Structure d'une page HTML         | ☐   | ☐   | ☐   | ☐   |
-| Formulaire HTML                   | ☐   | ☐   | ☐   | ☐   |
-| CSS (sélecteurs, boîte, priorité) | ☐   | ☐   | ☐   | ☐   |
-| Grille Bootstrap                  | ☐   | ☐   | ☐   | ☐   |
-| Tests responsive                  | ☐   | ☐   | ☐   | ☐   |
+| Compétence                        | 1   | 2     | 3     | 4   |
+| :-------------------------------- | :-- | :---- | :---- | :-- |
+| Structure d'une page HTML         | ☐   | ☐     | **☒** | ☐   |
+| Formulaire HTML                   | ☐   | ☐     | **☒** | ☐   |
+| CSS (sélecteurs, boîte, priorité) | ☐   | **☒** | ☐     | ☐   |
+| Grille Bootstrap                  | ☐   | **☒** | ☐     | ☐   |
+| Tests responsive                  | ☐   | **☒** | ☐     | ☐   |
 
 ---
 
@@ -30,20 +30,20 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 Une ligne par étape, remplie pendant le travail.
 
-| Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
-| :---- | :----- | :---------------- | :-------------------- | :--------------- |
-|       | 1      |                   |                       |                  |
-|       | 2      |                   |                       |                  |
-|       | 3      |                   |                       |                  |
-|       | 4      |                   |                       |                  |
-|       | 5      |                   |                       |                  |
-|       | 6      |                   |                       |                  |
+| Heure | Partie | Actions réalisées                                                                                  | Difficulté rencontrée | Solution trouvée |
+| :---- | :----- | :------------------------------------------------------------------------------------------------- | :-------------------- | :--------------- |
+| 18:40 | 1      | **Squelette liste.html complété (14 trous), 4 équipements saisis, validateur FreeFormatter passé** |                       |                  |
+|       | 2      |                                                                                                    |                       |                  |
+|       | 3      |                                                                                                    |                       |                  |
+|       | 4      |                                                                                                    |                       |                  |
+|       | 5      |                                                                                                    |                       |                  |
+|       | 6      |                                                                                                    |                       |                  |
 
 ### Questions posées par le TP
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse :
+> Réponse : meta viewport sert à adapter l'affichage d'une page web sur n'importe quelle taille d'écran.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
@@ -51,7 +51,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : La navigation
 
 ---
 
