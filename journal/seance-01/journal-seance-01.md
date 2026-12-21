@@ -8,7 +8,7 @@
 | **Durée réelle**         |                                                                                                                      |
 | **Dépôt public**         | [github.com/Davekun017/m1-pret-materiel-ETU002604.git](https://github.com/Davekun017/m1-pret-materiel-ETU002604.git) |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md`                                                                             |
-| **Dernier commit**       | **Partie 1 : la page liste**                                                                                         |
+| **Dernier commit**       | **Partie 2 : le formulaire de prêt**                                                                                 |
 
 ---
 
@@ -30,14 +30,14 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 Une ligne par étape, remplie pendant le travail.
 
-| Heure | Partie | Actions réalisées                                                                                      | Difficulté rencontrée | Solution trouvée |
-| :---- | :----- | :----------------------------------------------------------------------------------------------------- | :-------------------- | :--------------- |
-| 18:40 | 1      | **Squelette liste.html complété (14 trous), 4 équipements saisis, validateur FreeFormatter passé**     |                       |                  |
-| 19:00 | 2      | **Squelette formulaire.html complété (4 trous), 4 équipements saisis, validateur FreeFormatter passé** |                       |                  |
-|       | 3      |                                                                                                        |                       |                  |
-|       | 4      |                                                                                                        |                       |                  |
-|       | 5      |                                                                                                        |                       |                  |
-|       | 6      |                                                                                                        |                       |                  |
+| Heure | Partie | Actions réalisées                                                                                      | Difficulté rencontrée                                   | Solution trouvée                                                                  |
+| :---- | :----- | :----------------------------------------------------------------------------------------------------- | :------------------------------------------------------ | :-------------------------------------------------------------------------------- |
+| 18:40 | 1      | **Squelette liste.html complété (14 trous), 4 équipements saisis, validateur FreeFormatter passé**     |                                                         |                                                                                   |
+| 19:00 | 2      | **Squelette formulaire.html complété (4 trous), 4 équipements saisis, validateur FreeFormatter passé** |                                                         |                                                                                   |
+| 19:20 | 3      | Habiller avec Bootstrap les éléments dans le cahier des charges                                        | - La marque de lien de navigation active n'apparait pas | - Il fallait utiliser `<nav class="nav nav-tabs">` au lieu de `<nav class="nav">` |
+|       | 4      |                                                                                                        |                                                         |                                                                                   |
+|       | 5      |                                                                                                        |                                                         |                                                                                   |
+|       | 6      |                                                                                                        |                                                         |                                                                                   |
 
 ### Questions posées par le TP
 
@@ -51,7 +51,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : Elle se replie à 768 px et la classe responsable est 'd-md-non'
 
 ---
 
@@ -61,13 +61,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
+- **Partie / niveau** : Partie 3, niveau 2
+- **Essai seul avant le prompt** (durée, résultat) : 1-3 min, j'ai déplacé 'active' et `aria-current="page"` en parcourant sur chaque menu pour vérifier mais aucun changement
+- **Prompt envoyé** : J'ai marqué 'Nouveau prêt' comme onglet actif dans le code HTML pourtant ce n'est pas visible dans la page. Quelle est la cause?
+- **Réponse retenue** (résumé) : `<nav class="nav">` étant la balise de navigation de base de Bootstrap 5.3 n'a pas aucun style particulier aux liens active. Il fallait utiliser `<nav class="nav nav-tabs">` à la place qui a un style pour le lien actif
 - **Réponse rejetée ou modifiée**, avec la raison :
 - **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Apprentissage** (une phrase, avec vos mots) : Essayer des variations de code pour étudier le comportement de la page
 
 ### Échange n° 2
 
