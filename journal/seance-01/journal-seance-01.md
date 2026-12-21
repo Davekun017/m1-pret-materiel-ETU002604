@@ -8,7 +8,7 @@
 | **Durée réelle**         |                                                                                                                      |
 | **Dépôt public**         | [github.com/Davekun017/m1-pret-materiel-ETU002604.git](https://github.com/Davekun017/m1-pret-materiel-ETU002604.git) |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md`                                                                             |
-| **Dernier commit**       | **Séance 1 : structure initiale**                                                                                    |
+| **Dernier commit**       | **Partie 1 : la page liste**                                                                                         |
 
 ---
 
@@ -30,14 +30,14 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 Une ligne par étape, remplie pendant le travail.
 
-| Heure | Partie | Actions réalisées                                                                                  | Difficulté rencontrée | Solution trouvée |
-| :---- | :----- | :------------------------------------------------------------------------------------------------- | :-------------------- | :--------------- |
-| 18:40 | 1      | **Squelette liste.html complété (14 trous), 4 équipements saisis, validateur FreeFormatter passé** |                       |                  |
-|       | 2      |                                                                                                    |                       |                  |
-|       | 3      |                                                                                                    |                       |                  |
-|       | 4      |                                                                                                    |                       |                  |
-|       | 5      |                                                                                                    |                       |                  |
-|       | 6      |                                                                                                    |                       |                  |
+| Heure | Partie | Actions réalisées                                                                                      | Difficulté rencontrée | Solution trouvée |
+| :---- | :----- | :----------------------------------------------------------------------------------------------------- | :-------------------- | :--------------- |
+| 18:40 | 1      | **Squelette liste.html complété (14 trous), 4 équipements saisis, validateur FreeFormatter passé**     |                       |                  |
+| 19:00 | 2      | **Squelette formulaire.html complété (4 trous), 4 équipements saisis, validateur FreeFormatter passé** |                       |                  |
+|       | 3      |                                                                                                        |                       |                  |
+|       | 4      |                                                                                                        |                       |                  |
+|       | 5      |                                                                                                        |                       |                  |
+|       | 6      |                                                                                                        |                       |                  |
 
 ### Questions posées par le TP
 
@@ -47,11 +47,11 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse : 'id' sert d'identifiant unique d'une balise HTML tandis que 'name' designe le nom à utiliser pour récupérer la valeur siasie lors de la soumission d'un formulaire ou encore de séléctionner une balise spécifique pour le CSS
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse : La navigation
+> Réponse :
 
 ---
 
