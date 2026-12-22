@@ -1,3 +1,10 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+?>
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -50,59 +57,16 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>VP-001</td>
-              <td>Vidéoprojecteur</td>
-              <td><span class="badge text-bg-success">Disponible</span></td>
-              <td>
-                <a
-                  class="btn btn-outline-primary"
-                  href="https://www.dwpro.fr/videoprojection/videoprojecteurs-installation/Epson-EB-2165W"
-                  >Voir</a
-                >
-              </td>
-            </tr>
-            <tr>
-              <td>VP-002</td>
-              <td>Cable HDMI to HDMI</td>
-              <td>
-                <span class="badge text-bg-warning">En prêt</span>
-              </td>
-              <td>
-                <a
-                  class="btn btn-outline-primary"
-                  href="https://www.startech.com/fr-fr/cables/hdmm21v50cm?srsltid=AY6E963WMXv6rGHKQtKCyitknZULYXOXBWtk9RnW_uy-DtSx6bwQO-fB"
-                  >Voir</a
-                >
-              </td>
-            </tr>
-            <tr>
-              <td>VP-003</td>
-              <td>Cable VGA to VGA</td>
-              <td>
-                <span class="badge text-bg-danger">En panne</span>
-              </td>
-              <td>
-                <a
-                  class="btn btn-outline-primary"
-                  href="https://campusinformatique.com/shop/cable-vga-to-vga-male/"
-                  >Voir</a
-                >
-              </td>
-            </tr>
-            <tr>
-              <td>VP-004</td>
-              <td>Commande projecteur</td>
-              <td><span class="badge text-bg-success">Disponible</span></td>
-              <td>
-                <a
-                  class="btn btn-outline-primary"
-                  href="https://www.cdiscount.com/high-tech/televiseurs/tlcommande-de-projecteur/f-1062603-aaakh23329.html"
-                  >Voir</a
-                >
-              </td>
-            </tr>
+            <?php foreach ($equipements as $eq): ?>
+              <tr>
+                <td><?= e($eq['reference']) ?></td>
+                <td><?= e($eq['designation']) ?></td>
+                <td><?= e($eq['etat']) ?></td>
+                <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+              </tr>
+            <?php endforeach; ?>
           </tbody>
+
         </table>
       </div>
     </main>
