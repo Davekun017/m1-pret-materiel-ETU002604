@@ -1,3 +1,87 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$erreur = null;
+
+function validerDate(string $date): bool
+{
+    $parties = explode('-', $date);
+    if (count($parties) !== 3) {
+        return false;
+    }
+
+    [$annee, $mois, $jour] = $parties;
+    if (strlen($annee) !== 4 || strlen($mois) !== 2 || strlen($jour) !== 2) {
+        return false;
+    }
+    if (!ctype_digit($annee . $mois . $jour)) {
+        return false;
+    }
+
+    return checkdate((int) $mois, (int) $jour, (int) $annee);
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $emprunteur = $_POST['emprunteur'] ?? null;
+    $email = $_POST['email'] ?? null;
+    $equipement = $_POST['equipement'] ?? null;
+    $dateSortie = $_POST['date_sortie'] ?? null;
+    $dateRetour = $_POST['date_retour'] ?? null;
+    $remarques = $_POST['remarques'] ?? '';
+    $equipementId = filter_var($equipement, FILTER_VALIDATE_INT);
+
+    if (!isset($emprunteur, $email, $equipement, $dateSortie, $dateRetour)) {
+        $erreur = 'Il manque un champ obligatoire dans le formulaire.';
+    } elseif (!is_string($emprunteur) || trim($emprunteur) === '') {
+        $erreur = 'Le nom de l\'emprunteur est invalide ou absent.';
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $erreur = 'Veuillez saisir une adresse e-mail valide.';
+    } elseif ($dateSortie === '' || $dateRetour === '') {
+        $erreur = 'Les deux dates sont obligatoires.';
+    } elseif (!is_string($dateSortie) || !is_string($dateRetour) || !validerDate($dateSortie) || !validerDate($dateRetour)) {
+        $erreur = 'Veuillez saisir deux dates valides.';
+    } elseif ($dateRetour < $dateSortie) {
+        $erreur = 'La date de retour prévue doit être le jour de la sortie ou après.';
+    } elseif ($equipementId === false) {
+        $erreur = 'Veuillez sélectionner un équipement.';
+    } elseif (!is_string($remarques)) {
+        $erreur = 'Veuillez saisir des remarques valides.';
+    } else {
+        try {
+            $pdo->beginTransaction();
+            $requete = $pdo->prepare(
+                'UPDATE equipements SET etat = ? WHERE id = ? AND etat = ?'
+            );
+            $requete->execute(['Prêté', $equipementId, 'Disponible']);
+
+            if ($requete->rowCount() !== 1) {
+                $pdo->rollBack();
+                $erreur = 'L\'équipement sélectionné n\'est pas disponible.';
+            } else {
+                $requete = $pdo->prepare(
+                    'INSERT INTO prets
+                        (emprunteur, email, equipement_id, date_sortie, date_retour_prevue, remarques)
+                      VALUES (?, ?, ?, ?, ?, ?)'
+                );
+                $requete->execute([$emprunteur, $email, $equipementId, $dateSortie, $dateRetour, $remarques]);
+
+                $pdo->commit();
+                header('Location: liste.php', true, 303);
+                exit;
+            }
+        } catch (PDOException $exception) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            error_log($exception->getMessage());
+            $erreur = 'Echec de l\'enregistrement de prêt.';
+        }
+    }
+}
+
+$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+?>
 <!doctype html>
 <html lang="en">
   <head>
@@ -37,7 +121,10 @@
       </nav>
 
       <h2>Nouveau prêt</h2>
-      <form action="#" method="post">
+      <?php if ($erreur !== null): ?>
+        <p class="alert alert-danger" role="alert"><?= e($erreur) ?></p>
+      <?php endif; ?>
+      <form action="formulaire.php" method="post">
         <label class="form-label" for="emprunteur">Nom de l'emprunteur</label>
         <input
           class="form-control"
@@ -58,10 +145,9 @@
 
         <label class="form-label" for="equipement">Équipement</label>
         <select class="form-select" id="equipement" name="equipement">
-          <option value="VP-001">Vidéoprojecteur</option>
-          <option value="VP-002">Cable HDMI to HDMI</option>
-          <option value="VP-003">Cable VGA to VGA</option>
-          <option value="VP-004">Commande projecteur</option>
+          <?php foreach ($equipements as $eq): ?>
+          <option value="<?= (int) $eq['id'] ?>"><?= e($eq['designation']) ?></option>
+          <?php endforeach; ?>
         </select>
 
         <div class="row">
